@@ -45,14 +45,18 @@ fun_proteomics doctor
 
 Download a small, published ubiquitin-affinity LFQ dataset: **12 samples, four conditions, three experimental replicates per condition**. The archive includes protein quantities, sample assignments, original source files, checksums and data attribution.
 
+After installation, replace `/path/to/dir` with the directory where you want to download the example.
+
 ```bash
+cd /path/to/dir
 wget https://github.com/cfarkas/fun_proteomics/releases/download/v0.9.0/ubiquitin-lfq-example.tar.gz
 wget https://github.com/cfarkas/fun_proteomics/releases/download/v0.9.0/ubiquitin-lfq-example.tar.gz.sha256
 sha256sum -c ubiquitin-lfq-example.tar.gz.sha256
 tar -xzf ubiquitin-lfq-example.tar.gz
+fun_proteomics setup
 ```
 
-Watch the interactive walkthrough below. Start the browser once with `fun_proteomics setup`, then choose the extracted files and a new **output/project folder**, such as `ubiquitin-study`. The video shows file selection, condition assignment, all-pairs analysis, CSV/TSV downloads and continuation.
+In the browser, select `proteins.csv` as the matrix and `samples.csv` as the sample table from the extracted `ubiquitin-lfq-example/` folder. Choose a new **output/project folder** such as `ubiquitin-study`, save the configuration, and click **Run / continue analysis**. The video below shows file selection, condition assignment, all-pairs analysis, CSV/TSV downloads and continuation.
 
 https://github.com/user-attachments/assets/bcd925bb-c021-4ccb-92fd-8ac3f4603049
 
