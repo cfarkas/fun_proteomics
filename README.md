@@ -1,5 +1,7 @@
 # fun_proteomics
 
+<img src="docs/assets/avatar.png" width="140" alt="A folded peptide above a mass spectrum" />
+
 Analyze raw Bruker DDA-PASEF, DIA-PASEF and conventional DDA BAF data, or import a protein quantification table. Get protein and gene matrices, all-versus-all comparisons, quality control, and service detection benchmarks. Every matrix is available as **CSV and TSV**.
 
 ## Interactive example: drag .d samples into conditions
