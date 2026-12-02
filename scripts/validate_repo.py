@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the explicit publication source set without traversing private data."""
 import ast
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -8,6 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 ROOT_FILES={'README.md','GITHUB_UPLOAD.md','OUTPUTS.md','LICENSE_NOTES.md','SOURCE_SHA256SUMS','main.nf','nextflow.config','setup_environment.sh','.gitignore','.gitattributes','pyproject.toml','MANIFEST.in','PACKAGE_README.md','LICENSE'}
 SOURCE_DIRS={'assets','pipeline_lib','scripts','tests','envs','examples','.github','modules','src','docs'}
 EXTENSIONS={'.html','.py','.R','.sh','.json','.txt','.md','.nf','.config','.workflow','.yml','.yaml','.tsv','.csv','.toml','.vtt','.cast'}
+
+# Binary artwork must match the explicitly reviewed bytes.
+REVIEWED_BINARY = {"docs/assets/avatar.png": "62bed3f2ab69bf9fba0c773bf00c0b8ed834097d953c17bcf062cacec7423b7d"}
 
 def source_files(directory):
     for path in sorted(directory.iterdir()):
@@ -23,6 +27,11 @@ def source_files(directory):
 def main():
     files=list(source_files(ROOT)); failures=[]
     for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in REVIEWED_BINARY:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != REVIEWED_BINARY[relative]:
+                failures.append(f"Changed reviewed artwork: {relative}")
+            continue
         if path.name not in ROOT_FILES and path.suffix not in EXTENSIONS:
             failures.append(f'Unexpected source file: {path.relative_to(ROOT)}');continue
         text=path.read_text()
